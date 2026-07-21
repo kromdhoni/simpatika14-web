@@ -1,0 +1,27 @@
+rules_version = '2';
+
+// Storage Security Rules — Simpatik14 Web
+// Sinkron dengan firestore.rules: role dari custom claim, bukan field database.
+
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+    function isStaff() {
+      return isSignedIn() && request.auth.token.role in ['KEPSEK', 'GURU', 'WALIKELAS', 'TU'];
+    }
+
+    // Dokumen ajar — semua staff boleh upload & unduh; batas ukuran 20MB per file
+    match /dokumen/{fileName} {
+      allow read: if isStaff();
+      allow write: if isStaff() && request.resource.size < 20 * 1024 * 1024;
+    }
+
+    // Default: tolak semua path lain yang belum didefinisikan secara eksplisit
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

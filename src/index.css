@@ -1,0 +1,260 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap');
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Hijau institusional — profesional, pendidikan, Islami */
+  --color-brand-50: #e8f5e9;
+  --color-brand-100: #c8e6c9;
+  --color-brand-200: #a5d6a7;
+  --color-brand-500: #2e7d32;
+  --color-brand-600: #1b5e20;
+  --color-brand-700: #0d3b10;
+
+  /* Sidebar hijau gelap */
+  --color-sidebar: #0f4728;
+  --color-sidebar-hover: #1a5e38;
+  --color-sidebar-active: #1f6e42;
+  --color-sidebar-text: #c8e6c9;
+  --color-sidebar-text-active: #ffffff;
+
+  /* Abu-abu sistem */
+  --color-paper: #f4f6f9;
+  --color-card: #ffffff;
+  --color-line: #e2e8f0;
+
+  /* Status */
+  --color-danger-500: #dc2626;
+  --color-danger-600: #b91c1c;
+  --color-warning-500: #f59e0b;
+  --color-success-500: #16a34a;
+
+  --font-sans: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+body {
+  background-color: var(--color-paper);
+  font-family: var(--font-sans);
+  color: #1e293b;
+  margin: 0;
+}
+
+.font-mono-data {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* === Animations === */
+@keyframes page-enter {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.page-enter {
+  animation: page-enter 0.35s ease-out both;
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-slide-up {
+  animation: slide-up 0.35s ease-out both;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+.animate-fade-in {
+  animation: fade-in 0.3s ease-out;
+}
+
+/* Pulse skeleton */
+.animate-pulse {
+  animation: pulse 1.5s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* === Card & Widget Styles === */
+.card {
+  background: var(--color-card);
+  border-radius: 12px;
+  border: 1px solid var(--color-line);
+  padding: 1.25rem;
+  transition: box-shadow 0.2s;
+}
+.card:hover {
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.kpi-card {
+  background: var(--color-card);
+  border-radius: 14px;
+  border: 1px solid var(--color-line);
+  padding: 1.25rem;
+  transition: all 0.2s;
+}
+.kpi-card:hover {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  transform: translateY(-1px);
+}
+
+.widget-title {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #475569;
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* === Status Badge === */
+.badge-green {
+  background: #dcfce7;
+  color: #166534;
+  padding: 0.125rem 0.5rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+.badge-yellow {
+  background: #fef9c3;
+  color: #854d0e;
+  padding: 0.125rem 0.5rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+.badge-blue {
+  background: #dbeafe;
+  color: #1e40af;
+  padding: 0.125rem 0.5rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+.badge-red {
+  background: #fee2e2;
+  color: #991b1b;
+  padding: 0.125rem 0.5rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+/* === Search Input === */
+.search-input {
+  background: #f1f5f9;
+  border: none;
+  border-radius: 10px;
+  padding: 0.5rem 1rem 0.5rem 2.5rem;
+  font-size: 0.875rem;
+  width: 100%;
+  max-width: 400px;
+  outline: none;
+  transition: all 0.2s;
+}
+.search-input:focus {
+  background: white;
+  box-shadow: 0 0 0 2px var(--color-brand-500);
+}
+
+/* === Quick Action === */
+.quick-action-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: var(--color-card);
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  padding: 1rem 0.75rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 0.75rem;
+  color: #475569;
+  font-weight: 500;
+}
+.quick-action-btn:hover {
+  background: var(--color-brand-50);
+  border-color: var(--color-brand-200);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(46,125,50,0.12);
+}
+.quick-action-btn svg {
+  color: var(--color-brand-500);
+}
+
+/* === Table Styles === */
+.dashboard-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+}
+.dashboard-table th {
+  text-align: left;
+  padding: 0.625rem 0.75rem;
+  color: #64748b;
+  font-weight: 500;
+  border-bottom: 1px solid var(--color-line);
+  white-space: nowrap;
+}
+.dashboard-table td {
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid #f1f5f9;
+}
+.dashboard-table tr:hover td {
+  background: #f8fafc;
+}
+
+/* === Activity Timeline === */
+.activity-item {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.625rem 0;
+  border-bottom: 1px solid #f1f5f9;
+}
+.activity-item:last-child {
+  border-bottom: none;
+}
+.activity-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: var(--color-brand-500);
+  margin-top: 6px;
+  flex-shrink: 0;
+}
+
+/* === Dark mode overrides (minimal) === */
+.dark body {
+  background-color: #0f172a;
+  color: #e2e8f0;
+}
+.dark .card,
+.dark .kpi-card,
+.dark .quick-action-btn {
+  background: #1e293b;
+  border-color: #334155;
+}
+.dark .search-input {
+  background: #1e293b;
+  color: #e2e8f0;
+}
+.dark .search-input:focus {
+  background: #1e293b;
+  box-shadow: 0 0 0 2px var(--color-brand-500);
+}
+.dark .dashboard-table td {
+  border-bottom-color: #1e293b;
+}
+.dark .dashboard-table tr:hover td {
+  background: #1e293b;
+}

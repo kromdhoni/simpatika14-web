@@ -1,0 +1,112 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // ===== UMUM =====
+    // Semua pengguna terautentikasi bisa membaca sebagian besar koleksi
+    match /{document=**} {
+      allow read: if request.auth.uid != null;
+    }
+
+    // ===== ADMIN (KEPSEK, TU) =====
+    match /siswa/{docId} {
+      allow create: if request.auth.token.role in ['KEPSEK', 'TU'];
+      allow update: if request.auth.token.role in ['KEPSEK', 'TU'];
+      allow delete: if request.auth.token.role in ['KEPSEK', 'TU'];
+    }
+    match /guru/{docId} {
+      allow create: if request.auth.token.role in ['KEPSEK', 'TU'];
+      allow update: if request.auth.token.role in ['KEPSEK', 'TU'];
+      allow delete: if request.auth.token.role in ['KEPSEK', 'TU'];
+    }
+    match /kelas/{docId} {
+      allow create: if request.auth.token.role in ['KEPSEK', 'TU'];
+      allow update: if request.auth.token.role in ['KEPSEK', 'TU'];
+      allow delete: if request.auth.token.role in ['KEPSEK', 'TU'];
+    }
+    match /mataPelajaran/{docId} {
+      allow create: if request.auth.token.role in ['KEPSEK', 'TU'];
+      allow update: if request.auth.token.role in ['KEPSEK', 'TU'];
+      allow delete: if request.auth.token.role in ['KEPSEK', 'TU'];
+    }
+    match /users/{docId} {
+      allow write: if request.auth.token.role in ['KEPSEK', 'TU'];
+    }
+    match /pengguna/{docId} {
+      allow read: if request.auth.token.role in ['KEPSEK', 'TU'];
+      allow write: if request.auth.token.role in ['KEPSEK', 'TU'];
+    }
+    match /jadwal/{docId} {
+      allow create: if request.auth.token.role in ['KEPSEK', 'TU'];
+      allow update: if request.auth.token.role in ['KEPSEK', 'TU'];
+      allow delete: if request.auth.token.role in ['KEPSEK', 'TU'];
+    }
+    match /pengumuman/{docId} {
+      allow write: if request.auth.token.role in ['KEPSEK', 'TU'];
+    }
+    match /dokumen/{docId} {
+      allow write: if request.auth.token.role in ['KEPSEK', 'TU'];
+    }
+    match /inventaris/{docId} {
+      allow create: if request.auth.token.role in ['KEPSEK', 'TU'];
+      allow update: if request.auth.token.role in ['KEPSEK', 'TU'];
+      allow delete: if request.auth.token.role in ['KEPSEK', 'TU'];
+    }
+    match /inventaris/{docId}/peminjaman/{subDoc} {
+      allow read: if request.auth.uid != null;
+      allow create, update: if request.auth.token.role in ['KEPSEK', 'TU', 'WALIKELAS'];
+    }
+    match /pembayaran/{docId} {
+      allow create: if request.auth.token.role in ['KEPSEK', 'TU', 'WALIKELAS'];
+      allow update: if request.auth.token.role in ['KEPSEK', 'TU', 'WALIKELAS'];
+    }
+
+    // ===== KALENDER AKADEMIK (FIX) =====
+    match /kalenderAkademik/{docId} {
+      allow read: if request.auth.uid != null;
+      allow create, update, delete: if request.auth.token.role in ['KEPSEK', 'TU'];
+    }
+
+    // ===== KBM (createdByUid validation) =====
+    match /tugas/{docId} {
+      allow create: if request.auth.uid != null && request.resource.data.createdByUid == request.auth.uid;
+      allow update: if request.auth.uid != null && request.resource.data.createdByUid == request.auth.uid;
+      allow delete: if request.auth.token.role in ['KEPSEK', 'TU'];
+    }
+    match /nilai/{docId} {
+      allow create, update: if request.auth.uid != null && request.resource.data.createdByUid == request.auth.uid;
+    }
+    match /presensi/{docId} {
+      allow create: if request.auth.uid != null && request.resource.data.createdByUid == request.auth.uid;
+      allow update: if request.auth.uid != null;
+    }
+    match /absensi/{docId} {
+      allow create: if request.auth.uid != null && request.resource.data.createdByUid == request.auth.uid;
+      allow update: if request.auth.uid != null;
+    }
+    match /jurnal/{docId} {
+      allow create, update: if request.auth.uid != null && request.resource.data.createdByUid == request.auth.uid;
+    }
+    match /kuis/{docId} {
+      allow create, update: if request.auth.token.role in ['KEPSEK', 'TU', 'GURU'];
+      allow delete: if request.auth.token.role in ['KEPSEK', 'TU'];
+    }
+    match /kuis/{docId}/soal/{subDoc} {
+      allow read: if request.auth.uid != null;
+      allow create: if request.auth.token.role in ['KEPSEK', 'TU', 'GURU'];
+      allow update: if request.auth.token.role in ['KEPSEK', 'TU', 'GURU'];
+      allow delete: if request.auth.token.role in ['KEPSEK', 'TU'];
+    }
+    match /kuis/{docId}/attempt/{subDoc} {
+      allow read: if request.auth.uid != null;
+      allow create: if request.auth.uid != null;
+    }
+    match /activityLog/{docId} {
+      allow create: if request.auth.uid != null;
+    }
+
+    // ===== DEFAULT: TOLAK SEMUA TULIS LAINNYA =====
+    match /{document=**} {
+      allow create, update, delete: if false;
+    }
+  }
+}
