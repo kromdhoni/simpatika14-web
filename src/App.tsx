@@ -37,6 +37,13 @@ import RaporPage from './pages/rapor/RaporPage'
 import KalenderAkademikPage from './pages/kalender-akademik/KalenderAkademikPage'
 import LogAktivitasPage from './pages/log-aktivitas/LogAktivitasPage'
 import InventarisPage from './pages/inventaris/InventarisPage'
+import BKDashboardPage from './pages/bk/BKDashboardPage'
+import BKPelanggaranPage from './pages/bk/BKPelanggaranPage'
+import BKKonselingPage from './pages/bk/BKKonselingPage'
+import BKKarirPage from './pages/bk/BKKarirPage'
+import BKAngketPage from './pages/bk/BKAngketPage'
+import BKHomeVisitPage from './pages/bk/BKHomeVisitPage'
+import BKLaporanPage from './pages/bk/BKLaporanPage'
 import SidebarPlaceholder from './pages/_placeholder/SidebarPlaceholder'
 import ExamTakingPage from './pages/kuis/ExamTakingPage'
 import SiswaExamListPage from './pages/siswa/SiswaExamListPage'
@@ -135,6 +142,13 @@ export default function App() {
           {/* Sidebar placeholder routes */}
           <Route path="/modul-ajar" element={<SidebarPlaceholder />} />
           <Route path="/inventaris" element={<InventarisPage />} />
+          <Route path="/bk/dashboard" element={<BKDashboardPage />} />
+          <Route path="/bk/pelanggaran" element={<BKPelanggaranPage />} />
+          <Route path="/bk/konseling" element={<BKKonselingPage />} />
+          <Route path="/bk/karir" element={<BKKarirPage />} />
+          <Route path="/bk/angket" element={<BKAngketPage />} />
+          <Route path="/bk/homevisit" element={<BKHomeVisitPage />} />
+          <Route path="/bk/laporan" element={<BKLaporanPage />} />
           <Route path="/ruangan" element={<SidebarPlaceholder />} />
           <Route path="/peminjaman" element={<SidebarPlaceholder />} />
           <Route path="/pengguna" element={<PenggunaPage />} />

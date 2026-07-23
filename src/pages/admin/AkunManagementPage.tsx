@@ -18,7 +18,7 @@ interface StaffAccount {
   disabled: boolean
 }
 
-const ROLE_OPTIONS: Role[] = ['KEPSEK', 'GURU', 'WALIKELAS', 'TU']
+const ROLE_OPTIONS: Role[] = ['KEPSEK', 'GURU', 'WALIKELAS', 'TU', 'BK']
 
 export default function AkunManagementPage() {
   const currentUser = useAuthStore((s) => s.user)

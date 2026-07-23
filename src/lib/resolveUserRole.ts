@@ -14,7 +14,7 @@ export async function resolveUserRole(
   claimsRole: string | undefined,
 ): Promise<Role> {
   // 1. Custom claims
-  const validRoles = ['KEPSEK', 'GURU', 'WALIKELAS', 'TU', 'SISWA'] as const
+  const validRoles = ['KEPSEK', 'GURU', 'WALIKELAS', 'TU', 'SISWA', 'BK'] as const
 
   if (claimsRole && validRoles.includes(claimsRole as any)) {
     return claimsRole as Role

@@ -104,6 +104,26 @@ service cloud.firestore {
       allow create: if request.auth.uid != null;
     }
 
+    // ===== BK (Bimbingan Konseling) =====
+    match /bkPelanggaran/{doc} {
+      allow create, update, delete: if request.auth.token.role in ['KEPSEK', 'TU', 'BK'];
+    }
+    match /bkKonseling/{doc} {
+      allow create, update, delete: if request.auth.token.role in ['KEPSEK', 'TU', 'BK'];
+    }
+    match /bkBimbinganKarir/{doc} {
+      allow create, update, delete: if request.auth.token.role in ['KEPSEK', 'TU', 'BK'];
+    }
+    match /bkAngket/{doc} {
+      allow create, update, delete: if request.auth.token.role in ['KEPSEK', 'TU', 'BK'];
+    }
+    match /bkAngket/{doc}/jawaban/{jawab} {
+      allow create, update: if request.auth.token.role == 'SISWA' || request.auth.token.role in ['KEPSEK', 'TU', 'BK'];
+    }
+    match /bkHomeVisit/{doc} {
+      allow create, update, delete: if request.auth.token.role in ['KEPSEK', 'TU', 'BK'];
+    }
+
     // ===== DEFAULT: TOLAK SEMUA TULIS LAINNYA =====
     match /{document=**} {
       allow create, update, delete: if false;

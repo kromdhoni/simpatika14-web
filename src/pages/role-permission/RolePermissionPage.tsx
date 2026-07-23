@@ -5,7 +5,7 @@ import { logActivity } from '../../lib/activityLog'
 import { CheckCircle, XCircle } from 'lucide-react'
 import type { Role } from '../../lib/types'
 
-const ROLE_OPTIONS: Role[] = ['KEPSEK', 'GURU', 'WALIKELAS', 'TU']
+const ROLE_OPTIONS: Role[] = ['KEPSEK', 'GURU', 'WALIKELAS', 'TU', 'BK']
 
 /** Definisi permission untuk setiap role */
 const PERMISSION_DEFS: { key: string; label: string; description: string }[] = [
@@ -47,6 +47,13 @@ const DEFAULT_PERMS: Record<Role, string[]> = {
   ],
   GURU: [
     'dashboard', 'absensi', 'nilai', 'tugas', 'jurnal', 'kuis', 'laporan',
+  ],
+  SISWA: [
+    'dashboard_siswa', 'absensi_siswa', 'nilai_siswa', 'jadwal_siswa', 'profil_siswa',
+  ],
+  BK: [
+    'bk_dashboard', 'bk_pelanggaran', 'bk_konseling', 'bk_karir',
+    'bk_angket', 'bk_homevisit',
   ],
 }
 

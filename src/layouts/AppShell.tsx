@@ -39,6 +39,8 @@ import {
   Info,
   AlertTriangle,
   CheckCircle2,
+  HeartHandshake,
+  Home,
   type LucideIcon,
 } from 'lucide-react'
 import { auth } from '../lib/firebase'
@@ -129,6 +131,20 @@ const NAV_CATEGORIES: SidebarCategory[] = [
       { label: 'Inventaris', to: '/inventaris', icon: Package, permKey: 'inventaris' },
       { label: 'Ruangan', to: '/ruangan', icon: DoorOpen, comingSoon: true },
       { label: 'Peminjaman', to: '/peminjaman', icon: Handshake, comingSoon: true },
+    ],
+  },
+  {
+    id: 'bk',
+    label: 'Bimbingan Konseling',
+    icon: HeartHandshake,
+    items: [
+      { label: 'Dashboard BK', to: '/bk/dashboard', icon: LayoutDashboard, permKey: 'bk_dashboard' },
+      { label: 'Pelanggaran', to: '/bk/pelanggaran', icon: AlertTriangle, permKey: 'bk_pelanggaran' },
+      { label: 'Konseling', to: '/bk/konseling', icon: MessageSquare, permKey: 'bk_konseling' },
+      { label: 'Bimbingan Karir', to: '/bk/karir', icon: GraduationCap, permKey: 'bk_karir' },
+      { label: 'Angket', to: '/bk/angket', icon: ClipboardList, permKey: 'bk_angket' },
+      { label: 'Home Visit', to: '/bk/homevisit', icon: Home, permKey: 'bk_homevisit' },
+      { label: 'Laporan BK', to: '/bk/laporan', icon: FileText, permKey: 'bk_dashboard' },
     ],
   },
   {

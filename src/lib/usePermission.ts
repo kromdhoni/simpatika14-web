@@ -30,6 +30,10 @@ const DEFAULT_PERMS: Record<Role, string[]> = {
   SISWA: [
     'dashboard_siswa', 'absensi_siswa', 'nilai_siswa', 'jadwal_siswa', 'profil_siswa',
   ],
+  BK: [
+    'bk_dashboard', 'bk_pelanggaran', 'bk_konseling', 'bk_karir',
+    'bk_angket', 'bk_homevisit',
+  ],
 }
 
 // Cache — init sekali, reuse untuk semua komponen dalam satu sesi
